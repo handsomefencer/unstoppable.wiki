@@ -1,21 +1,23 @@
 ### Rules:
 - ignored:
   - folders:
-    - must be in %w[templates test reference]
-    files:
-      - must be in %w[.keep .gitkeep]
-  story_file:
-    - must have extension in %w[yml yaml]
-  story:
-    - must have child story file like story.yml
-    - will not have itineraries
-  inflection:
-    - must have more than one child folder
-    - will not have ignored folders
-    - will not have child inflection.yml
-  stack:
-    - must have child stack.yml
-    - must have inflections
+    - must be named one of templates, test, or reference
+  - files:
+    - must have extension of .keep or .gitkeep
+- story_file:
+  - must have extension in %w[yml yaml]
+- story:
+  - must have child story file like story.yml
+  - will not have itineraries
+- inflection: Treated as a choice a user must take
+  - must have more than one child folder
+  - will not have ignored folders
+  - will not have child inflection.yml
+- stack: 
+  - must have child stack.yml
+  - must have inflections
+  - all child .yml files will be layered
+
 
 plots:
   one: one.yml
