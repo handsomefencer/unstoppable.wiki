@@ -1,7 +1,7 @@
-Rules:
-  ignored:
-    folders:
-      - must be in %w[templates test reference]
+### Rules:
+- ignored:
+  - folders:
+    - must be in %w[templates test reference]
     files:
       - must be in %w[.keep .gitkeep]
   story_file:
