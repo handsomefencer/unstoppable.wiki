@@ -1,13 +1,46 @@
-Intermodal Shipping -- putting your stuff in one of those big Maersk containers on a truck and then driving it to a station and crane-ing it onto onto a ship and sailing it to a foreign port before de-crain-ing it onto a train and then to a truck and final delivery in a different country -- is a cool metaphor for how developers use containers to ship their code. It doesn't matter how much room or how much power the train, truck, or shippy on the sea has as long as it has enough for your container, just as it doesn't matter how much speed and power your machine running a hypervisor on Windows, OSX, or Ubuntu has as long as there's enough for your code container. Your code is always gonna be the same stuff inside and if the source control truck crashes, the CI / CD train derails, the image repository ship goes down in a stormy sea, or the dev-ops longshoremen go on strike, you just make changes or rollback and ship it again.
+#RoRo: Roll on, Roll off
 
-But containers don't always run alone. 
+The intermodal shipping containers support a larger business just as software containers support a larger project. We might roll a shipping container onto a truck, then off and onto a train, then off and onto one those big Maersk container ships, just as one of your team might roll a software container off her development machine and onto source control like Github or Bitbucket, then off and onto onto a continuous integration service like CircleCI or Semaphor, then off and onto an image repository like Docker Hub or Amazon ECR, then off and onto a kubernetes cluster on a production server maintained by Microsoft, Google, Oracle or Digial Ocean.
 
-Your project might have containers for your frontend and backend, for your relational database, and for caching different things, and these containers might all need to talk to each other in order to get things done. So you want to roll your containers on and off different environments at the same time -- as a project. 
+RoRo is a framework and set of conventions for rolling your software project on and off of different environments. Our goal is to make it less painful. We do this in two ways. The first is by giving you access to developer stories and tutorials you can use and then take from what you like. The second is by giving you a way to write your own developer stories and share them with your team, your students, your organization or the developer world writ large. 
 
-This is where RoRo comes in. RoRo is a set of tools and conventions to help you use, develop, and share your containerized project development stories with your team or with the open source community writ large. 
+### Prerequisites
 
-RoRo is focused on web application stories for WordPress, Django, Flask, and Rails, Vue, React and Node, with continuous integrations stories using Circle CI and Github and production stories using Kubernetes on Digital Ocean, Google App Engine and AWS. There will be other stories, trilogies and epics. 
+#### Docker and Docker Compose
 
-Perhaps you will write one?
+You'll need [Docker](https://docs.docker.com/install/) and [Docker Compose](https://docs.docker.com/compose/install/). To confirm Docker is installed:
+
+```bash
+$ docker -v
+Docker  20.10.9, build c2ea9bc
+$ docker-compose -v
+docker-compose version 1.21.0, build 5920eb0
+```
+
+#### Ruby 
+
+Many popular operating systems come with some flavor of ruby installed. 
+
+```bash
+$ ruby -v
+ruby 2.5.8p224 (2020-03-31 revision 67882) [x86_64-linux]
+```
+Any ruby version newer than 2.5 should be fine.
+
+[install or upgrade](https://www.ruby-lang.org/en/documentation/installation/)
 
 
+### Install
+
+    $ gem install roro
+
+### Rollon 
+
+    $ roro rollon
+
+## Contributing
+
+If you have ideas on how to make it better please put in an issue -- or fork the repo, make your changes, write your tests, and send me a pull request. It'll make me feel warm inside.
+
+## License
+The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
