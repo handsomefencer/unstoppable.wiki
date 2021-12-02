@@ -1,10 +1,10 @@
 # Writing Adventures
 
-There's no limit to the size and complexity of the adventures you can write for other developers. The only dependency is Docker.
+There's no limit to the size and complexity of your adventure. The only dependency is Docker.
 
 _How do I write an adventure?_
 
-**Adventure Stack** -- You don't write an adventure; you create one or more adventure stacks that specify an adventure, each with directories and files inside and organized by a set of conventions. A stack can be at the same level as other stacks or nested beneath another stack. 
+**Adventure Stack** -- You don't write an adventure; you create one or more stacks that specify an adventure. Each stack is a folder with folders and files inside and organized written according to a set of conventions. A stack can be at the same level as other stacks or it can be nested under another. 
 
 _How do I write an adventure stack?_
 
