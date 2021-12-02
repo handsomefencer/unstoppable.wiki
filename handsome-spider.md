@@ -1,16 +1,14 @@
-# Creating Adventures
+# Writing Adventures
 
-There's no limit to the adventures you can write. The only dependency is Docker. Here are a few concepts to look at before getting started:
-
-**Adventure** -- A developer follows your adventure on the command line with ```$ roro rollon```, makes a series of choices to determine her intent, accepts or overrides configuration variables according to her taste, and waits while her story spins out. The result is a set of folders and files she can use to develop, deploy, or just mess around with.
+There's no limit to the size and complexity of the adventures you can write. The only dependency necessary for others to follow your adventure is Docker.
 
 _How do I write an adventure?_
 
-**Adventure Stack** -- You don't write an adventure; you write an adventure stack, which is a directory with other directories and files inside. A simple adventure might be stacked from one YAML file; a complicated one might be stacked from a deeply nested series of YAML files. 
+**Adventure Stack** -- You don't write an adventure; you write one or more stack stories -- kind of like plots or sub-plots in a novel --that make up an adventure. A stack is a directory with other directories and files inside. A simple stack can contain just one YAML file while a complicated one might contain a deeply nested set of them. 
 
 _How do I write an adventure stack?_
 
-**Adventure Stack Writer** -- You begin creating a new adventure stack with ```$ roro generate:stack```, choose its name, and where it lives. Then it spins out a named adventure directory with a matching adventure file, a templates directory, and a test directory.   
+**Adventure Stack Writer** -- You begin creating a new adventure stack with ```$ roro generate:stack```. First you'll choose a name for your adventure. Then you'll decide where it will live. An adventure taht  and decide where it will live, you'll see a stack directory and story YAML file matching the name you chose in the location you chose. The stack will have a 'templates' folder with a stage folder and a 'test' directory with a 'stage_dummy' folder and a stage_test.rb file. 
 
 _How do I know my adventure stack will work?_
 
@@ -19,6 +17,8 @@ _How do I know my adventure stack will work?_
 **Spider** -- Crawls down and traverses a stack, inferring from its structure and reading from its files to spin an Adventure. 
 
 
+
+**Adventure** -- A developer follows your adventure on the command line with ```$ roro rollon```, makes a series of choices to determine her intent, accepts or overrides configuration variables according to her taste, and waits while her story spins out. The result is a set of folders and files she can use to develop, deploy, or just mess around with.
 
 
 
