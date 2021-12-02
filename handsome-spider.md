@@ -2,19 +2,19 @@
 
 There's no limit to the adventures you can write. The only dependency is Docker. Here are a few concepts to look at before getting started:
 
-**Adventure** -- A developer follows your adventure on the command line with ```$ roro rollon```. Then she makes a series of choices to help you determine her intent, accepts or overrides configuration variables according to her taste, and waits while her story spins out. The result is a set of folders and files she can use to develop, deploy, or just mess around with.
+**Adventure** -- A developer follows your adventure on the command line with ```$ roro rollon```, makes a series of choices to determine her intent, accepts or overrides configuration variables according to her taste, and waits while her story spins out. The result is a set of folders and files she can use to develop, deploy, or just mess around with.
 
 _How do I write an adventure?_
 
-**Adventure Stack** -- You don't write an adventure, you write an adventure stack, which is a directory with other directories and files inside. A stack defines an Adventure implicitly from its directory structure and explicitly from its files. A simple adventure might be stacked from one YAML file; a complicated one might be stacked from a series of YAML files in a deeply nested directory. 
+**Adventure Stack** -- You don't write an adventure; you write an adventure stack, which is a directory with other directories and files inside. A simple adventure might be stacked from one YAML file; a complicated one might be stacked from a deeply nested series of YAML files. 
 
-_How do I write a stack?_
+_How do I write an adventure stack?_
 
-Your stack  nested deeply nested  and which A valid stack defines an Adventure implicitly from its structure and explicitly from its files. 
+**Adventure Stack Writer** -- You begin creating a new adventure stack with ```$ roro generate:stack```, choose its name, and where it lives. Then it spins out a named adventure directory with a matching adventure file, a templates directory, and a test directory.   
 
- and   Once spun from a valid stack by a spider, a developer can start her adventure on the command line. Once she finishes making choices in her adventure, command line and makes a series of choices to generate a set of folders and files   
+_How do I know my adventure stack will work?_
 
-**Validator** -- Ensures a stack's organization, nesting, syntax, and commands will be interpreted correctly by the Spider.
+**Adventure Validator** -- Ensures a stack's organization, nesting, syntax, and commands will be interpreted correctly by the Spider.
 
 **Spider** -- Crawls down and traverses a stack, inferring from its structure and reading from its files to spin an Adventure. 
 
