@@ -1,9 +1,33 @@
-# The Handsome Spider
+# Creating Adventures
 
-Handsome Spider crawls directories, pulling configuration data implicitly and directly from the directory structure as well as from YAML files withing the directories.
-The end result of a Handsome Spider crawl is a discrete set of configuration files and environment variables for a path / set of configuration choices.
-This allows for a very flexible and powerful configuration system that can be used to build Docker images, Kubernetes deployments, etc.
-Each configuration path can be version locked and validated against a set of known configuration files.
+There's no limit to the adventures you can write. The only dependency is Docker. Here are a few concepts to look at before getting started:
+
+**Adventure** -- A developer follows your adventure on the command line with ```$ roro rollon```. Then she makes a series of choices to help you determine her intent, accepts or overrides configuration variables according to her taste, and waits while her story spins out. The result is a set of folders and files she can use to develop, deploy, or just mess around with.
+
+_How do I write an adventure?_
+
+**Adventure Stack** -- You don't write an adventure, you write an adventure stack, which is a directory with other directories and files inside. A stack defines an Adventure implicitly from its directory structure and explicitly from its files. A simple adventure might be stacked from one YAML file; a complicated one might be stacked from a series of YAML files in a deeply nested directory. 
+
+_How do I write a stack?_
+
+Your stack  nested deeply nested  and which A valid stack defines an Adventure implicitly from its structure and explicitly from its files. 
+
+ and   Once spun from a valid stack by a spider, a developer can start her adventure on the command line. Once she finishes making choices in her adventure, command line and makes a series of choices to generate a set of folders and files   
+
+**Validator** -- Ensures a stack's organization, nesting, syntax, and commands will be interpreted correctly by the Spider.
+
+**Spider** -- Crawls down and traverses a stack, inferring from its structure and reading from its files to spin an Adventure. 
+
+
+
+
+
+The adventure is built , infers from its directory structure, and reads from its YAML files to create an adventure and prompt a user to choose her path through it, resulting in a set of generated files she can use develop, package, or deploy just about any piece of software.   
+
+A valid stack defines a developer adventure implicitly with its structure and explicitly with the YAML files nested within. 
+
+a . When written according to a set of Handsome conventions, the stack defines an adventure implicitly organization implies an adventure path and the stack files.
+, validates it, and then builds a developer adventure explicitly from its directory structure as well as implicitly from YAML files nested within to create a set of configuration files, otherwise known as an adventure, 
 
 With the capabilties of Handsome Spider, authors create nested directories and YAML files to describe possible configuration options.
 Users can then select a configuration appropriate to the user's needs with confidence that the system with all its dependencies will work as expected.
