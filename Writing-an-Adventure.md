@@ -1,14 +1,14 @@
 # Writing Adventures
 
-There's no limit to the size and complexity of the adventures you can write. The only dependency necessary for others to follow your adventure is Docker.
+There's no limit to the size and complexity of the adventures you can write for other developers. The only dependency is Docker.
 
 _How do I write an adventure?_
 
-**Adventure Stack** -- You don't write an adventure; you write one or more stack stories -- kind of like plots or sub-plots in a novel --that make up an adventure. A stack is a directory with other directories and files inside. A simple stack can contain just one YAML file while a complicated one might contain a deeply nested set of them. 
+**Adventure Stack** -- You don't write an adventure; you create one or more adventure stacks that specify an adventure, each with directories and files inside and organized by a set of conventions. A stack can be at the same level as other stacks or nested beneath another stack. 
 
 _How do I write an adventure stack?_
 
-**Adventure Stack Writer** -- You begin creating a new adventure stack with ```$ roro generate:stack```. First you'll choose a name for your adventure. Then you'll decide where it will live. An adventure taht  and decide where it will live, you'll see a stack directory and story YAML file matching the name you chose in the location you chose. The stack will have a 'templates' folder with a stage folder and a 'test' directory with a 'stage_dummy' folder and a stage_test.rb file. 
+**Adventure Stack Writer** -- You begin writing a new stack for an adventure with ```$ roro generate:stack```. After you choose a name for the adventure and where it will live you'll see it create a stack directory and matching story YAML file matching the name you chose in the location you chose. The stack will have a 'templates' folder with a stage folder inside, and a 'test' folder with a 'stage_dummy' folder and a stage_test.rb file inside. 
 
 _How do I know my adventure stack will work?_
 
