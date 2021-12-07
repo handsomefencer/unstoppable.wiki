@@ -1,37 +1,32 @@
-# Grammar
-
-The only dependency for writing and choosing adventuress is Docker, there's no limit to their size or complexity, and all you need to know to write one is how YAML files are structured, some [Thor](https://github.com/rails/thor) commands, and these conventions:
-
-## Grammar ## 
+# Writing an Adventure
 _____
-###  Stacks 
+Adventures can be simple or sophisticated; there's no limit to their size and, thus, no limit to the fun people can have following them. All you need to know to write one are some adventure terms and conventions, and a few [Thor](https://github.com/rails/thor) commands.
 
-A stack is a folder with one or more folders, files, or other 
-stacks inside. Stacks can live at the same level or nested 
-deeply inside another. A stack's organization dictates what its 
-published adventure will look like. Consider the following adventure stack we might write for developers interested in building a new web app using one of today's popular python frameworks:
+## Stacks 
+A stack is a folder with one or more folders or files nested deeply inside. A stack can live at the same level or nested deeply inside other stacks. Here's a stack we might write for people interested in building an app with one of today's popular python frameworks to follow:
+
 ```
 # .../parent/stack/path
-└ python                                  (c)hoice matches python.yml below
-  └ frameworks                            (i)
-    └ django                              (c)hoice matches django.yml below
-      └ compatible_databases              (i)
-        └ postgres                        (c)hoice matches postgres.yml below
-          └ versions                      (i)
-            └ v14_1                       (c)hoice matches v14_1.yml below
-              v14_1.yml                   (s)tory matches v14_1 above
-            └ v13_5                       (c)
-              v13_5.yml                   (s)
-          postgres.yml                    (s)tory postgres above
-        └ mariadb                         (c)
-          └ versions                      (i)
-            └ v10_7                       (c)
-              v10_7.yml                   (s)
-            └ v10_6                       (c)
-              v10_6.yml                   (c)
-          maria.yml                       (s)
-      └ versions                          (i)
-        └ v3_2_9                          (t)
+└ python                              (c)hoice matches python.yml below
+  └ frameworks                        (i)
+    └ django                          (c)hoice matches django.yml below
+      └ compatible_databases          (i)
+        └ postgres                    (c)hoice matches postgres.yml below
+          └ versions                  (i)
+            └ v14_1                   (c)hoice matches v14_1.yml below
+              v14_1.yml               (s)tory matches v14_1 above
+            └ v13_5                   (c)
+              v13_5.yml               (s)
+          postgres.yml                (s)tory matches postgres above
+        └ mariadb                     (c)
+          └ versions                  (i)
+            └ v10_7                   (c)
+              v10_7.yml               (s)
+            └ v10_6                   (c)
+              v10_6.yml               (c)
+          maria.yml                   (s)
+      └ versions                      (i)
+        └ v3_2_9                      (t)
           └ templates                        
             └ stage_one                    
               Dockerfile                  
@@ -40,41 +35,57 @@ published adventure will look like. Consider the following adventure stack we mi
             └ stage_one                    
               └ stage_dummy                    
               stage_test.rb
-          v3_2_9.yml                      (s)
-        └ v3_1_13                         (c)
-          v3_1_13.yml                     (s)
-      django.yml                          (s)tory matches django above
-    └ flask                               (c)
-      flask.yml                           (s)
-  └ versions                              (i)
-    └ v3_10                               (c)
-      v3_10.yml                           (s)
-    └ v3_9                                (c)
-      v3_9.yml                            (s)
-    └ v3_8                                (c)
-      v3_8.yml                            (s)
-  python.yml                              (s)tory matches python above
+          v3_2_9.yml                  (s)
+        └ v3_1_13                     (c)
+          v3_1_13.yml                 (s)
+      django.yml                      (s)tory matches django above
+    └ flask                           (c)
+      flask.yml                       (s)
+  └ versions                          (i)
+    └ v3_10                           (c)
+      v3_10.yml                       (s)
+    └ v3_9                            (c)
+      v3_9.yml                        (s)
+    └ v3_8                            (c)
+      v3_8.yml                        (s)
+  python.yml                          (s)tory matches python above
 ```
-1) Files with .yml extensions are interpreted as **stories**.
-2) Stacks with matching stories are interpreted as **choices**
-3) Stacks without matching stories are interpreted as **inflections**.
 
-In the stack above there are two inflections inside python stack:
+## Inflections, choices and stories
+Expanding on the legend:
+
+* Stack files with .yml extensions are **stories**.
+* Stack folders *with* matching stories are **choices**.
+* Stack folders *without* matching stories are **inflections**. 
+
+Applying these rules we see two inflection stacks inside the python stack:
+
 1) python/frameworks 
 2) python/versions
 
-And there are two choices inside the frameworks inflection:
+Inside the frameworks inflection stack we see two choice stacks:
+
 1) python/frameworks/django
 2) python/frameworks/flask
 
-And inside each choice's corresponding story file is an optional preface:
+Inside the django and flask stacks we see matching stories:
+
+1) python/frameworks/django/django.yml
+2) python/frameworks/flask/flask.yml
+
+And inside each story we see a preface:
+
 ```yaml 
 # python/frameworks/django/django.yml 
+
 preface: Django is a high-level Python web framework that encourages...
 ```
-Given this stack the publisher builds a prompt from the stack (python) and 
-inflection (frameworks), a set of choices from the choice folders, and  
-explanatory text for the choices from their respective prefaces:
+
+The publisher builds a prompt from the names of the python stack the 
+frameworks inflection stack, a set of choices from the 
+choice stacks, and explanatory text for each of the choices from the values 
+of the prefaces in the corresponding choice stories:
+
 ```sh
 Please choose from these python frameworks:
 
@@ -94,8 +105,10 @@ Please choose from these python frameworks:
 
  Choices: [1 2]
 ```
-If our adventurer chooses django, the publisher fans into the django stack, 
-looks for inflections, finds 'compatible_databases' and builds:
+
+If our adventurer chooses django, the publisher fans into the django stack and 
+looks for inflections, then finds 'compatible_databases' and builds:
+
 ```sh
 Please choose from these django compatible databases:
 
@@ -112,8 +125,10 @@ Please choose from these django compatible databases:
 
  Choices: [1 2]
 ```
-If she chooses mariadb the publisher fans into the maria stack, looks for 
-inflections, finds 'versions' and builds:
+
+If she chooses mariadb the publisher fans into the maria stack and looks for 
+inflections, then finds 'versions' and builds:
+
 ```sh
 Please choose from these mariadb versions:
 
@@ -123,8 +138,10 @@ Please choose from these mariadb versions:
 
  Choices: [1 2]
 ```
-If she chooses v10_7 the publisher fans into the v10_7 stack,
-finds no inflections, and fans out to 'versions' under django:
+
+If she chooses v10_7 the publisher fans into the v10_7 stack and finds no 
+inflections, then fans out to 'versions' under django:
+
 ```sh
 Please choose from these django versions:
 
@@ -134,8 +151,10 @@ Please choose from these django versions:
 
  Choices: [1 2]
 ```
-If she chooses v3_2_9 the publisher fans into the v3_2_9 stack,
-finds no inflections, and fans out to 'versions' under python:
+
+If she chooses v3_2_9 the publisher fans into the v3_2_9 stack and finds no 
+inflections, then fans out to 'versions' under python:
+
 ```sh
 Please choose from these python versions:
 
@@ -146,62 +165,31 @@ Please choose from these python versions:
 (3) v3_8
 
  Choices: [1 2 3]
- ````
-If she chooses v3_8 the publisher knows to merge these stories:
+```
 
-1) python/frameworks/django/compatible_databases/mariadb/versions/v10_7.yml
-2) python/frameworks/django/versions/v3_2_9.yml
-3) python/versions/v3_8.yml
+If she chooses v3_8 there are no more inflections to fan into or out to, and 
+the publisher sets her itinerary.
 
-
-
-In addition to the :preface key in each story file, there are :actions and 
+## Itinerary 
+An itinerary is a collection of stories. In addition to the preface keys 
+there are :env and :action keys.  
 
 
+If she chooses v3_8 there are no more inflections to fan in or out to, and so 
+the publisher knows the follower has chosen this itinerary:
 
+* python/frameworks/django/compatible_databases/mariadb/versions/v10_7.yml
+* python/frameworks/django/versions/v3_2_9.yml
+* python/versions/v3_8.yml
 
-
-:env keys. 
-
-
-
-there
-
-
-are no more
-inflections
-
-
-
-versions', but inflections fan in before fanning out. Therefore ifif she
-chooses 'python -> frameworks -> django' 'django'and
-since there's a
-compatible_databases inflection under django, ;
-so if
-our
-adventurer selects 'python -> frameworks ->
-django', then she'll be asked:
-
-If our adventurer chooses python -> frameworks -> django -> mariadb then,
-fanning in again, she'll be asked which mariadb version she'd like:
-
-Then we fan out and ask which django version she'd like:
-, 
-
-Each inflection choice is described using the :preface key in the choice's 
-associated yaml file. As 
-you may have inferred, 
-
-**Adventure Stack Writer** -- You write a new stack with ```$ roro generate:stack```. After you decide on a name and where it will live, Roro will generate your stack and a matching story YAML file. Your stack will have a 'templates' folder with a stage folder inside, and a 'test' folder with a 'stage_dummy' folder and a stage_test.rb file inside.
 
 
 
-_How do I know my adventure stack will work?_
+**Adventure Stack Writer** -- You write a new stack with ```$ roro generate:stack```. After you decide on a name and where it will live, Roro will generate your stack and a matching story YAML file. Your stack will have a 'templates' folder with a stage folder inside, and a 'test' folder with a 'stage_dummy' folder and a stage_test.rb file inside.
 
 **Adventure Validator** -- Ensures a stack's organization, nesting, syntax, and commands will be interpreted correctly by the Spider.
 
 **Spider** -- Crawls down and traverses a stack, inferring from its structure and reading from its files to spin an Adventure.
-
 
 
 **Adventure** -- A developer follows your adventure on the command line with ```$ roro rollon```, makes a series of choices to determine her intent, accepts or overrides configuration variables according to her taste, and waits while her story spins out. The result is a set of folders and files she can use to develop, deploy, or just mess around with.
