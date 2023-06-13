@@ -1,12 +1,6 @@
 # Contributor Covenant Code of Conduct
 
-I want participation in this project to be fun for everyone regardless of age, body  size, disability, ethnicity, level of experience,
-nationality, personal appearance, race, religion, gender identity and expression,
-or sexual identity and orientation.
-
-## Our Standards
-
-Some of these things make me happy:
+I started this project because when my niece was 8 she said she wanted to be a software developer and I'd like her to do that so that IU'll have something to talk to her about when she visits me in my nursing home and feeds me jell-o, you see. I'd like her to be able to contribute here too, when she's older, but she's a really sweet kid and I'm not sure she'd do well if people are jerks to her. So. Here are some things that you can do here if you choose to contribute and that will make me happy: 
 
 * When you use welcoming and inclusive language
 * When you write a user story from the perspective of someone with a different pronoun
@@ -16,16 +10,14 @@ Some of these things make me happy:
 * When you assume everybody has a positive intent
 * When you listen carefully to criticism before accepting or rejecting it
 * When you tell someone what you think they're asking before providing an answer 
-* When you ask before offering criticism
+* When you ask if someone is ready to hear criticism before offering criticism
 * When you acknowledge constructive criticism and either accept it or explain why you can not
 * When you accept that sometimes your criticism will be rejected
 * When you show empathy towards others
 * When you are positive and supportive of someone's efforts
 * When you assume as little as possible about others
-* When you are cheerful, even if you have to fake
-* When you give genuine compliments to others
-
-
+* When you are cheerful, even if you have to fake it
+* When you give genuine compliments
 
 Examples of unacceptable behavior by participants include:
 
